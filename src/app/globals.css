@@ -5,9 +5,6 @@
 :root {
   --background: #ffffff;
   --foreground: #0b0b0c;
-  --canvas-pink-from: #fbd5d5;
-  --canvas-pink-mid: #fde8e8;
-  --canvas-pink-to: #fff5f5;
 }
 
 * {
@@ -27,9 +24,12 @@ body {
   .text-balance {
     text-wrap: balance;
   }
-  .pink-canvas {
+  .brand-canvas {
     background:
-      radial-gradient(1200px 600px at 50% -10%, #fbd5d5 0%, #fde8e8 40%, #fff5f5 70%, #fff 100%);
+      radial-gradient(800px 500px at 50% -20%, rgba(49, 124, 255, 0.15) 0%, transparent 80%),
+      radial-gradient(800px 500px at 20% -20%, rgba(147, 51, 234, 0.1) 0%, transparent 80%),
+      radial-gradient(800px 500px at 80% -20%, rgba(56, 189, 248, 0.1) 0%, transparent 80%);
+    background-color: #ffffff;
   }
   .grid-bg {
     background-image:

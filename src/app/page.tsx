@@ -53,7 +53,7 @@ export default function HomePage() {
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden pink-canvas">
+    <section className="relative overflow-hidden brand-canvas">
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.35] mask-fade-bottom" />
       <Container className="relative pt-16 pb-10 sm:pt-24 sm:pb-16">
         <div className="flex flex-col items-center text-center">
@@ -679,7 +679,7 @@ function Row({ label, status }: { label: string; status: "ok" | "warn" }) {
 
 function CtaSection() {
   return (
-    <section className="pink-canvas border-t border-black/5">
+    <section className="brand-canvas border-t border-black/5">
       <Container className="py-24 text-center">
         <Reveal className="mx-auto max-w-3xl" amount={0.3}>
           <h2 className="text-balance text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">

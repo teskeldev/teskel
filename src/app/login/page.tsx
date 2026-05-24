@@ -44,7 +44,7 @@ export default function LoginPage() {
           <p className="mt-1 text-sm text-ink-500">
             Use your work email or SSO.
           </p>
-          <form className="mt-6 space-y-4" action="/dashboard" method="get">
+          <form className="mt-6 space-y-4" action="/console" method="get">
             <Field
               id="email"
               type="email"

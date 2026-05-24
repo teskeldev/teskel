@@ -45,7 +45,7 @@ export default function SignupPage() {
           <p className="mt-1 text-sm text-ink-500">
             Free, forever — upgrade anytime.
           </p>
-          <form className="mt-6 space-y-4" action="/dashboard" method="get">
+          <form className="mt-6 space-y-4" action="/console" method="get">
             <div className="grid grid-cols-2 gap-3">
               <Field id="firstName" label="First name" autoComplete="given-name" />
               <Field id="lastName" label="Last name" autoComplete="family-name" />

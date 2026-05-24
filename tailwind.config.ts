@@ -51,8 +51,8 @@ const config: Config = {
         xl2: "1.25rem",
       },
       backgroundImage: {
-        "pink-canvas":
-          "radial-gradient(1200px 600px at 50% -10%, #fbd5d5 0%, #fde8e8 40%, #fff5f5 70%, #fff 100%)",
+        "brand-canvas":
+          "radial-gradient(800px 500px at 50% -20%, rgba(49, 124, 255, 0.15) 0%, transparent 80%), radial-gradient(800px 500px at 20% -20%, rgba(147, 51, 234, 0.1) 0%, transparent 80%), radial-gradient(800px 500px at 80% -20%, rgba(56, 189, 248, 0.1) 0%, transparent 80%)",
       },
     },
   },

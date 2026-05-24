@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { Github, Twitter, Linkedin } from "lucide-react";
 
@@ -47,6 +50,9 @@ const cols: { title: string; links: { label: string; href: string }[] }[] = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/console")) return null;
+
   return (
     <footer className="border-t border-black/5 bg-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">

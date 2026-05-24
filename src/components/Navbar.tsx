@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
@@ -20,9 +21,12 @@ const resourceItems: { label: string; href: string }[] = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+
+  if (pathname.startsWith("/console")) return null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
