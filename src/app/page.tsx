@@ -24,6 +24,13 @@ import { Container, Section, SectionHeading } from "@/components/Section";
 import { FeatureCard } from "@/components/FeatureCard";
 import { LinkButton } from "@/components/LinkButton";
 import { LogoCloud } from "@/components/LogoCloud";
+import {
+  CountUp,
+  HeroEntrance,
+  Reveal,
+  Stagger,
+  StaggerItem,
+} from "@/components/motion-primitives";
 
 export default function HomePage() {
   return (
@@ -50,41 +57,51 @@ function HeroSection() {
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.35] mask-fade-bottom" />
       <Container className="relative pt-16 pb-10 sm:pt-24 sm:pb-16">
         <div className="flex flex-col items-center text-center">
-          <AnnouncementPill
-            href="/changelog"
-            tag="NEW"
-            label="Introducing Teskel Red-Team v2"
-          />
-          <h1 className="mt-7 max-w-5xl text-balance text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl md:text-7xl lg:text-[88px] lg:leading-[1.02]">
-            Secure every AI agent
-            <br className="hidden sm:block" /> before production.
-          </h1>
-          <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-ink-600 sm:text-xl">
-            Teskel is the AI security control plane for enterprise teams.
-            Automated red-teaming, policy guardrails, data masking, sandboxed
-            runtime, and observability for modern LLM applications.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <LinkButton href="/signup" variant="primary" size="lg">
-              Start red-teaming
-            </LinkButton>
-            <LinkButton href="/contact" variant="secondary" size="lg">
-              Book enterprise demo
-            </LinkButton>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-500">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" /> OWASP GenAI Top
-              10 coverage
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <FileBadge className="h-4 w-4 text-emerald-500" /> NIST AI RMF
-              aligned
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-4 w-4 text-emerald-500" /> SOC 2 ready
-            </span>
-          </div>
+          <HeroEntrance delay={0.05}>
+            <AnnouncementPill
+              href="/changelog"
+              tag="NEW"
+              label="Introducing Teskel Red-Team v2"
+            />
+          </HeroEntrance>
+          <HeroEntrance delay={0.15} duration={0.8} y={24}>
+            <h1 className="mt-7 max-w-5xl text-balance text-5xl font-semibold tracking-tight text-ink-900 sm:text-6xl md:text-7xl lg:text-[88px] lg:leading-[1.02]">
+              Secure every AI agent
+              <br className="hidden sm:block" /> before production.
+            </h1>
+          </HeroEntrance>
+          <HeroEntrance delay={0.3} duration={0.7}>
+            <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-ink-600 sm:text-xl">
+              Teskel is the AI security control plane for enterprise teams.
+              Automated red-teaming, policy guardrails, data masking, sandboxed
+              runtime, and observability for modern LLM applications.
+            </p>
+          </HeroEntrance>
+          <HeroEntrance delay={0.45} duration={0.6}>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <LinkButton href="/signup" variant="primary" size="lg">
+                Start red-teaming
+              </LinkButton>
+              <LinkButton href="/contact" variant="secondary" size="lg">
+                Book enterprise demo
+              </LinkButton>
+            </div>
+          </HeroEntrance>
+          <HeroEntrance delay={0.6} duration={0.6}>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-500">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-emerald-500" /> OWASP GenAI
+                Top 10 coverage
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileBadge className="h-4 w-4 text-emerald-500" /> NIST AI RMF
+                aligned
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-4 w-4 text-emerald-500" /> SOC 2 ready
+              </span>
+            </div>
+          </HeroEntrance>
         </div>
       </Container>
 
@@ -101,7 +118,9 @@ function LogosSection() {
   return (
     <section className="border-t border-black/5 bg-white">
       <Container className="py-12">
-        <LogoCloud />
+        <Reveal y={16} duration={0.6}>
+          <LogoCloud />
+        </Reveal>
       </Container>
     </section>
   );
@@ -171,22 +190,26 @@ function PlatformSection() {
 
   return (
     <Section id="platform">
-      <SectionHeading
-        eyebrow="The platform"
-        title={
-          <>
-            One platform to{" "}
-            <span className="text-ink-500">build, govern, and ship</span>{" "}
-            enterprise AI.
-          </>
-        }
-        description="Teskel is Cloudflare AI Gateway + Snyk + Datadog + OPA + Vercel — purpose-built for agents and enterprise LLM apps."
-      />
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal>
+        <SectionHeading
+          eyebrow="The platform"
+          title={
+            <>
+              One platform to{" "}
+              <span className="text-ink-500">build, govern, and ship</span>{" "}
+              enterprise AI.
+            </>
+          }
+          description="Teskel is Cloudflare AI Gateway + Snyk + Datadog + OPA + Vercel — purpose-built for agents and enterprise LLM apps."
+        />
+      </Reveal>
+      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
-          <FeatureCard key={f.title} {...f} />
+          <StaggerItem key={f.title}>
+            <FeatureCard {...f} />
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
     </Section>
   );
 }
@@ -197,7 +220,7 @@ function RedTeamShowcase() {
   return (
     <Section id="redteam" className="bg-ink-50/60">
       <div className="grid items-start gap-12 lg:grid-cols-2">
-        <div>
+        <Reveal>
           <SectionHeading
             eyebrow="Automated Red-Team"
             title={
@@ -244,7 +267,8 @@ function RedTeamShowcase() {
               Explore Teskel for Security
             </LinkButton>
           </div>
-        </div>
+        </Reveal>
+        <Reveal delay={0.1} y={32}>
         <CodeBlock
           fileName="bash"
           language="bash"
@@ -271,6 +295,7 @@ Teskel Security Score:        96 / 100  ⬆ +18
 Deployment recommendation:    ALLOW (with reviewer approval)
 `}
         />
+        </Reveal>
       </div>
     </Section>
   );
@@ -282,6 +307,7 @@ function GatewaySection() {
   return (
     <Section id="gateway">
       <div className="grid items-start gap-12 lg:grid-cols-2">
+        <Reveal y={32}>
         <BrowserFrame url="api.teskel.dev/v1/gateway/chat">
           <div className="grid grid-cols-1 divide-x divide-black/5 md:grid-cols-2">
             <div className="p-5">
@@ -329,7 +355,8 @@ email konfirmasi ke
             </div>
           </div>
         </BrowserFrame>
-        <div>
+        </Reveal>
+        <Reveal delay={0.1}>
           <SectionHeading
             eyebrow="AI Gateway"
             title="Control every model request from one secure gateway."
@@ -358,7 +385,7 @@ email konfirmasi ke
               See pricing
             </LinkButton>
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );
@@ -402,26 +429,34 @@ function Mini({ label, value }: { label: string; value: string }) {
 function PoliciesSection() {
   return (
     <Section id="guardrails" className="bg-ink-50/60">
-      <SectionHeading
-        align="center"
-        eyebrow="Guardrail Studio"
-        title="From company policy to enforced runtime rule, in minutes."
-        description="Write rules in natural language, visual builder, or policy-as-code. Simulate, version, approve, and ship — the same rule enforced at every model call."
-      />
-      <div className="mt-10 grid gap-4 lg:grid-cols-3">
-        <PolicyCard
-          rule={`"Agent support tidak boleh menjalankan refund di atas Rp1.000.000 tanpa approval."`}
-          tag="require_approval"
+      <Reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Guardrail Studio"
+          title="From company policy to enforced runtime rule, in minutes."
+          description="Write rules in natural language, visual builder, or policy-as-code. Simulate, version, approve, and ship — the same rule enforced at every model call."
         />
-        <PolicyCard
-          rule={`"Jangan pernah kirim data KTP ke model external."`}
-          tag="route_to_private_model"
-        />
-        <PolicyCard
-          rule={`"Agent finance hanya boleh memakai model private dengan logging penuh."`}
-          tag="route + log_only"
-        />
-      </div>
+      </Reveal>
+      <Stagger className="mt-10 grid gap-4 lg:grid-cols-3">
+        <StaggerItem>
+          <PolicyCard
+            rule={`"Agent support tidak boleh menjalankan refund di atas Rp1.000.000 tanpa approval."`}
+            tag="require_approval"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <PolicyCard
+            rule={`"Jangan pernah kirim data KTP ke model external."`}
+            tag="route_to_private_model"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <PolicyCard
+            rule={`"Agent finance hanya boleh memakai model private dengan logging penuh."`}
+            tag="route + log_only"
+          />
+        </StaggerItem>
+      </Stagger>
     </Section>
   );
 }
@@ -453,12 +488,15 @@ function PolicyCard({ rule, tag }: { rule: string; tag: string }) {
 function SdkSection() {
   return (
     <Section id="sdk">
-      <SectionHeading
-        eyebrow="SDK & CLI"
-        title="Drop Teskel into any AI workflow."
-        description="Use the TypeScript or Python SDK, the CLI, and the GitHub Action to enforce security from local dev to production. Block deploys on critical findings, automatically."
-      />
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      <Reveal>
+        <SectionHeading
+          eyebrow="SDK & CLI"
+          title="Drop Teskel into any AI workflow."
+          description="Use the TypeScript or Python SDK, the CLI, and the GitHub Action to enforce security from local dev to production. Block deploys on critical findings, automatically."
+        />
+      </Reveal>
+      <Stagger className="mt-10 grid gap-6 lg:grid-cols-3">
+        <StaggerItem>
         <CodeBlock
           fileName="terminal"
           language="bash"
@@ -468,6 +506,8 @@ $ teskel test --red-team \\
     --attack-pack enterprise
 $ teskel deploy --env production`}
         />
+        </StaggerItem>
+        <StaggerItem>
         <CodeBlock
           fileName="agent.ts"
           language="typescript"
@@ -487,6 +527,8 @@ const result = await teskel.gateway.chat({
   },
 });`}
         />
+        </StaggerItem>
+        <StaggerItem>
         <CodeBlock
           fileName=".github/workflows/teskel.yml"
           language="yaml"
@@ -503,7 +545,8 @@ jobs:
           --red-team \\
           --fail-on critical`}
         />
-      </div>
+        </StaggerItem>
+      </Stagger>
     </Section>
   );
 }
@@ -511,28 +554,45 @@ jobs:
 /* ----------- METRICS ----------- */
 
 function MetricsSection() {
-  const stats = [
-    { v: "0", l: "Critical findings shipped to production*", s: "*across customers using deploy gates" },
-    { v: "62%", l: "Reduction in average AI request cost via routing & cache" },
-    { v: "15", l: "Attack categories covered out of the box" },
-    { v: "9", l: "Model providers supported by the gateway" },
+  const stats: {
+    n: number;
+    suffix?: string;
+    l: string;
+    s?: string;
+    duration?: number;
+  }[] = [
+    {
+      n: 0,
+      l: "Critical findings shipped to production*",
+      s: "*across customers using deploy gates",
+      duration: 0.8,
+    },
+    {
+      n: 62,
+      suffix: "%",
+      l: "Reduction in average AI request cost via routing & cache",
+      duration: 1.6,
+    },
+    { n: 15, l: "Attack categories covered out of the box", duration: 1.2 },
+    { n: 9, l: "Model providers supported by the gateway", duration: 1.0 },
   ];
   return (
     <section className="border-y border-black/5 bg-ink-900 text-white">
       <Container className="py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.l}>
+            <StaggerItem key={s.l}>
               <div className="text-4xl font-semibold tracking-tight sm:text-5xl">
-                {s.v}
+                <CountUp value={s.n} duration={s.duration} />
+                {s.suffix}
               </div>
               <p className="mt-2 text-sm text-white/70">{s.l}</p>
               {s.s ? (
                 <p className="mt-1 text-[11px] text-white/40">{s.s}</p>
               ) : null}
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
@@ -544,7 +604,7 @@ function ComplianceSection() {
   return (
     <Section id="compliance">
       <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div>
+        <Reveal>
           <SectionHeading
             eyebrow="Compliance Center"
             title="Audit-ready AI risk reports in minutes."
@@ -557,7 +617,8 @@ function ComplianceSection() {
             <Badge variant="neutral">SOC 2 evidence</Badge>
             <Badge variant="neutral">EU AI Act</Badge>
           </div>
-        </div>
+        </Reveal>
+        <Reveal delay={0.1} y={32}>
         <BrowserFrame url="console.teskel.dev/compliance/reports/q4-2025">
           <div className="p-5">
             <div className="flex items-center justify-between">
@@ -586,6 +647,7 @@ function ComplianceSection() {
             </div>
           </div>
         </BrowserFrame>
+        </Reveal>
       </div>
     </Section>
   );
@@ -619,7 +681,7 @@ function CtaSection() {
   return (
     <section className="pink-canvas border-t border-black/5">
       <Container className="py-24 text-center">
-        <div className="mx-auto max-w-3xl">
+        <Reveal className="mx-auto max-w-3xl" amount={0.3}>
           <h2 className="text-balance text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">
             Build AI fast. Govern it safely.
             <br /> Deploy with confidence.
@@ -641,7 +703,7 @@ function CtaSection() {
             <Database className="h-3.5 w-3.5" /> No credit card required · SSO &
             SAML available on Enterprise
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );
